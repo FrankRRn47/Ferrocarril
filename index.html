@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Productos - Ferrocarril</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2C3E50",
+            "accent": "#3498DB",
+            "background-light": "#F4F6F9",
+            "background-dark": "#101922",
+            "text-light": "#34495E",
+            "text-dark": "#E0E0E0",
+          },
+          fontFamily: {
+            "display": ["Work Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="bg-primary text-white shadow-md">
+<div class="flex items-center justify-between whitespace-nowrap px-10 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<div class="size-8">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold tracking-wide">Ferrocarril</h2>
+</div>
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-semibold tracking-wide hidden sm:block">Gestión de Productos</h2>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDaFMsA_BL0FrGLKqU3nMD-Ai1JeDBbGrlSmOTHjLc1aF2DBLoOyXeR0qh5k5wbIQez0w8i2LBGpB5gzwKJkLcoiHVwNQl0X3jQW6I8B-nTI9qXDh06ggE_xeFU0oF8ygBreP8bKbfXcg7PFftLEDOO2PdCrserAo5b7M8bvGyQi2MD5OTV3llwMyVC8eC1SNTj9SXgsrv6z6sXMD8oKoTwtM4lxIuDXfaQK871mAHYXTvBsCxYMFLw1n16-sp1daRC2bOSzJq8oo9i");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 px-4 sm:px-6 lg:px-8 py-8">
+<div class="layout-content-container flex flex-col max-w-7xl mx-auto flex-1">
+<div class="flex flex-col sm:flex-row flex-wrap justify-between items-center gap-4 p-4 bg-white dark:bg-background-dark rounded-xl shadow-sm">
+<div class="flex-1 w-full sm:w-auto">
+<label class="flex flex-col w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-12">
+<div class="text-gray-500 dark:text-gray-400 flex border-none bg-background-light dark:bg-gray-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-text-light dark:text-text-dark focus:outline-0 focus:ring-2 focus:ring-accent border-none bg-background-light dark:bg-gray-800 h-full placeholder:text-gray-500 dark:placeholder-gray-400 px-4 text-base font-normal leading-normal" placeholder="Buscar por nombre o SKU..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex gap-3 overflow-x-auto">
+<button class="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-background-light dark:bg-gray-800 px-4">
+<p class="text-text-light dark:text-text-dark text-sm font-medium">Filtrar por categoría</p>
+<span class="material-symbols-outlined text-text-light dark:text-text-dark">arrow_drop_down</span>
+</button>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary hover:bg-primary/90 text-white text-sm font-bold gap-2 shadow-md transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="truncate">Añadir Producto</span>
+</button>
+</div>
+<div class="mt-6">
+<div class="px-4 py-3 @container">
+<div class="flex overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
+<table class="flex-1">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-900/50">
+<th class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-120 px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-light dark:text-text-dark cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">Nombre <span class="material-symbols-outlined text-sm">unfold_more</span></th>
+<th class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-240 px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-light dark:text-text-dark cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">SKU <span class="material-symbols-outlined text-sm">unfold_more</span></th>
+<th class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-360 px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-light dark:text-text-dark cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">Cantidad <span class="material-symbols-outlined text-sm">unfold_more</span></th>
+<th class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-480 px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-light dark:text-text-dark cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">Precio <span class="material-symbols-outlined text-sm">unfold_more</span></th>
+<th class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-600 px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-light dark:text-text-dark cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">Estado</th>
+<th class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-720 px-6 py-4 text-center text-xs font-bold uppercase tracking-wider text-text-light dark:text-text-dark">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-120 h-[72px] px-6 py-4 whitespace-nowrap text-sm font-medium">Producto A</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-240 h-[72px] px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">SKU12345</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-360 h-[72px] px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">100</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-480 h-[72px] px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">$19.99</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-600 h-[72px] px-6 py-4 whitespace-nowrap text-sm">
+<span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Activo</span>
+</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-720 h-[72px] px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+<button class="text-accent hover:text-accent/80 p-2 rounded-full hover:bg-accent/10 transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-500/10 transition-colors"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-120 h-[72px] px-6 py-4 whitespace-nowrap text-sm font-medium">Producto C</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-240 h-[72px] px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">SKU13579</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-360 h-[72px] px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">10</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-480 h-[72px] px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">$9.99</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-600 h-[72px] px-6 py-4 whitespace-nowrap text-sm">
+<span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800">Bajo Stock</span>
+</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-720 h-[72px] px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+<button class="text-accent hover:text-accent/80 p-2 rounded-full hover:bg-accent/10 transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-500/10 transition-colors"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-120 h-[72px] px-6 py-4 whitespace-nowrap text-sm font-medium">Producto D</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-240 h-[72px] px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">SKU24680</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-360 h-[72px] px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">0</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-480 h-[72px] px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">$49.99</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-600 h-[72px] px-6 py-4 whitespace-nowrap text-sm">
+<span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Agotado</span>
+</td>
+<td class="table-f53b18e4-5000-4e7a-a6f4-5c04236725e2-column-720 h-[72px] px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+<button class="text-accent hover:text-accent/80 p-2 rounded-full hover:bg-accent/10 transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-500/10 transition-colors"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<!-- Add more rows as needed -->
+</tbody>
+</table>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-white dark:bg-background-dark rounded-xl shadow-sm mt-4">
+<p class="text-sm text-gray-600 dark:text-gray-400">
+                Mostrando <span class="font-medium">1-10</span> de <span class="font-medium">100</span> productos
+              </p>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary text-white text-sm font-bold">1</button>
+<button class="w-10 h-10 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-sm">2</button>
+<button class="w-10 h-10 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-sm">3</button>
+<span class="text-gray-500 dark:text-gray-400">...</span>
+<button class="w-10 h-10 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-sm">10</button>
+<button class="flex items-center justify-center p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
